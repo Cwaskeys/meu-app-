@@ -1,0 +1,2059 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>MindBridge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #080B0F;
+  --bg2: #0E1219;
+  --s1: #131820;
+  --s2: #1A2130;
+  --s3: #1F2840;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.11);
+  --border3: rgba(255,255,255,0.18);
+  --text: #E8EAF0;
+  --text2: rgba(232,234,240,0.6);
+  --text3: rgba(232,234,240,0.35);
+  --sage: #8DB5A0;
+  --sage2: #6A9E88;
+  --sage-glow: rgba(141,181,160,0.15);
+  --teal: #5B9BAD;
+  --teal-glow: rgba(91,155,173,0.12);
+  --amber: #C4924A;
+  --amber-glow: rgba(196,146,74,0.12);
+  --rose: #C47B7B;
+  --rose-glow: rgba(196,123,123,0.12);
+  --lavender: #9B8FC4;
+  --serif: 'Cormorant Garamond', serif;
+  --sans: 'Outfit', sans-serif;
+  --r: 16px;
+  --r2: 20px;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* SCREENS */
+.screen { display:none; min-height:100vh; flex-direction:column; position:relative; }
+.screen.active { display:flex; }
+
+/* ======================== ONBOARDING ======================== */
+#ob {
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.ob-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(141,181,160,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(91,155,173,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(155,143,196,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+.ob-logo-wrap { text-align:center; margin-bottom: 3rem; }
+.ob-logo {
+  font-family: var(--serif);
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  background: linear-gradient(135deg, #E8EAF0 0%, #8DB5A0 50%, #5B9BAD 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  line-height: 1.1;
+  animation: fadeDown .8s ease both;
+}
+.ob-sub {
+  font-size: 13px;
+  color: var(--text3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 300;
+  margin-top: 6px;
+  animation: fadeDown .8s ease .15s both;
+}
+.ob-steps { width:100%; max-width:380px; }
+
+.ob-step { display:none; }
+.ob-step.active { display:block; animation: slideIn .4s ease both; }
+
+@keyframes slideIn {
+  from { opacity:0; transform: translateX(20px); }
+  to { opacity:1; transform: translateX(0); }
+}
+@keyframes fadeDown {
+  from { opacity:0; transform: translateY(-10px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(14px); }
+  to { opacity:1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform: scale(0.92); }
+  to { opacity:1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%,100% { opacity:1; transform: scale(1); }
+  50% { opacity:0.6; transform: scale(0.96); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes ringPulse {
+  0% { box-shadow: 0 0 0 0 rgba(141,181,160,0.4); }
+  70% { box-shadow: 0 0 0 16px rgba(141,181,160,0); }
+  100% { box-shadow: 0 0 0 0 rgba(141,181,160,0); }
+}
+@keyframes gradient-shift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes dotBounce {
+  0%,80%,100% { transform: translateY(0); opacity:0.4; }
+  40% { transform: translateY(-5px); opacity:1; }
+}
+
+.ob-step h2 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 300;
+  margin-bottom: 8px;
+  color: var(--text);
+  line-height: 1.2;
+}
+.ob-step p { font-size: 13px; color: var(--text2); line-height: 1.75; margin-bottom: 1.75rem; }
+
+.glass-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid var(--border2);
+  border-radius: 12px;
+  padding: 14px 18px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  outline: none;
+  transition: border-color .25s, background .25s, box-shadow .25s;
+  margin-bottom: 1rem;
+}
+.glass-input:focus {
+  border-color: var(--sage);
+  background: rgba(141,181,160,0.04);
+  box-shadow: 0 0 0 3px rgba(141,181,160,0.08);
+}
+.glass-input::placeholder { color: var(--text3); }
+
+.btn-sage {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--sage) 0%, var(--teal) 100%);
+  color: #0a1a12;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  letter-spacing: 0.02em;
+}
+.btn-sage:hover { opacity: 0.9; }
+.btn-sage:active { transform: scale(0.98); }
+
+.ob-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+.ob-emoji-opt {
+  border: 0.5px solid var(--border2);
+  border-radius: 14px;
+  padding: 16px 8px;
+  text-align: center;
+  cursor: pointer;
+  background: var(--s1);
+  transition: all .2s;
+}
+.ob-emoji-opt:hover { border-color: var(--sage); background: var(--sage-glow); }
+.ob-emoji-opt.sel { border-color: var(--sage); background: var(--sage-glow); }
+.ob-emoji-opt .e { font-size: 28px; display:block; margin-bottom: 4px; }
+.ob-emoji-opt .l { font-size: 11px; color: var(--text2); }
+
+.ob-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 2rem;
+}
+.ob-dot {
+  height: 3px;
+  flex: 1;
+  background: var(--border2);
+  border-radius: 2px;
+  transition: background .3s;
+}
+.ob-dot.done { background: var(--sage); }
+
+/* ======================== NAV ======================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 72px;
+  background: rgba(8,11,15,0.9);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 500;
+  display: none;
+}
+.nb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  font-size: 10px;
+  font-family: var(--sans);
+  font-weight: 400;
+  padding: 8px 14px;
+  border-radius: 12px;
+  transition: color .2s;
+  position: relative;
+}
+.nb svg { width:22px; height:22px; transition: transform .2s; }
+.nb.active { color: var(--sage); }
+.nb.active svg { transform: scale(1.1); }
+.nb-indicator {
+  position: absolute;
+  top: 4px; right: 12px;
+  width: 6px; height: 6px;
+  background: var(--amber);
+  border-radius: 50%;
+  border: 1.5px solid var(--bg);
+  display: none;
+}
+.nb-indicator.show { display: block; }
+
+/* ======================== HOME ======================== */
+#home { padding-bottom: 80px; overflow-y: auto; }
+
+.home-hero {
+  position: relative;
+  padding: 3.5rem 1.5rem 2rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 0%, rgba(141,181,160,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(91,155,173,0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-greeting { font-size: 12px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 400; margin-bottom: 6px; }
+.hero-name {
+  font-family: var(--serif);
+  font-size: 38px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 12px;
+  animation: fadeUp .5s ease both;
+}
+.hero-name em { font-style: italic; color: var(--sage); }
+
+.hero-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  border: 0.5px solid;
+}
+.chip.sage { background: var(--sage-glow); border-color: rgba(141,181,160,0.25); color: var(--sage); }
+.chip.teal { background: var(--teal-glow); border-color: rgba(91,155,173,0.25); color: var(--teal); }
+.chip.amber { background: var(--amber-glow); border-color: rgba(196,146,74,0.25); color: var(--amber); }
+.chip.rose { background: var(--rose-glow); border-color: rgba(196,123,123,0.25); color: var(--rose); }
+
+/* MOOD RING HERO */
+.mood-ring-section {
+  padding: 0 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.mood-ring-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+  position: relative;
+  overflow: hidden;
+}
+.mood-ring-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--sage-glow) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s;
+}
+.mood-ring-card:hover::before { opacity: 1; }
+.mood-ring-card:hover { border-color: rgba(141,181,160,0.3); }
+
+.ring-visual {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+.ring-svg { width: 88px; height: 88px; transform: rotate(-90deg); }
+.ring-track { fill: none; stroke: var(--s2); stroke-width: 5; }
+.ring-fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 226;
+  stroke-dashoffset: 56;
+  transition: stroke-dashoffset 1s ease;
+}
+.ring-emoji {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+}
+.ring-info { flex: 1; }
+.ring-label {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 4px;
+}
+.ring-sub { font-size: 12px; color: var(--text2); margin-bottom: 10px; }
+.ring-cta {
+  font-size: 11px;
+  color: var(--sage);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* WEEK TIMELINE */
+.week-section { padding: 0 1.5rem; margin-bottom: 1.5rem; }
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.section-link { font-size: 11px; color: var(--sage); cursor: pointer; }
+
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.wday { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.wday-lbl { font-size: 10px; color: var(--text3); letter-spacing: 0.05em; }
+.wday-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: 0.5px solid var(--border);
+  position: relative;
+  transition: transform .15s;
+  cursor: default;
+}
+.wday-dot:hover { transform: scale(1.1); }
+.wday-dot.today {
+  border-color: var(--sage);
+  box-shadow: 0 0 14px rgba(141,181,160,0.25);
+  animation: ringPulse 2s ease infinite;
+}
+.wday-score {
+  font-size: 9px;
+  color: var(--text3);
+  font-weight: 500;
+}
+
+/* INSIGHT CARDS */
+.insights-section { padding: 0 1.5rem; margin-bottom: 1.5rem; }
+.insight-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.insight-card:hover { transform: translateY(-1px); border-color: var(--border3); }
+.insight-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+}
+.ic-sage::after { background: linear-gradient(180deg, var(--sage), var(--teal)); }
+.ic-amber::after { background: linear-gradient(180deg, var(--amber), #e0a860); }
+.ic-teal::after { background: linear-gradient(180deg, var(--teal), var(--lavender)); }
+.ic-rose::after { background: linear-gradient(180deg, var(--rose), var(--amber)); }
+
+.ic-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.ic-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ic-sage .ic-tag { color: var(--sage); }
+.ic-amber .ic-tag { color: var(--amber); }
+.ic-teal .ic-tag { color: var(--teal); }
+.ic-rose .ic-tag { color: var(--rose); }
+.ic-icon { font-size: 18px; }
+.ic-text { font-size: 13.5px; color: var(--text); line-height: 1.7; }
+.ic-text em { font-family: var(--serif); font-style: italic; font-size: 15px; color: var(--text); }
+.ic-footer { display: flex; justify-content: flex-end; margin-top: 10px; }
+.ic-action { font-size: 11px; color: var(--text3); }
+
+/* MINI CHART */
+.mini-chart-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  margin-bottom: 10px;
+}
+.mc-title { font-size: 11px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+.mc-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 60px;
+}
+.mc-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.mc-bar {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  min-height: 3px;
+  transition: height .8s ease;
+}
+.mc-bar-lbl { font-size: 8px; color: var(--text3); }
+
+/* QUICK ACTIONS */
+.quick-section { padding: 0 1.5rem; margin-bottom: 1.5rem; }
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.quick-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all .2s;
+}
+.quick-card:hover { background: var(--s2); border-color: var(--border3); transform: translateY(-1px); }
+.qc-icon { font-size: 24px; margin-bottom: 10px; }
+.qc-label { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.qc-sub { font-size: 11px; color: var(--text3); }
+
+/* ======================== CHECK-IN ======================== */
+#checkin { padding-bottom: 80px; overflow-y: auto; }
+.ci-header {
+  padding: 3.5rem 1.5rem 2rem;
+  position: relative;
+}
+.ci-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 1.5rem; right: 1.5rem;
+  height: 0.5px;
+  background: var(--border);
+}
+.ci-header h1 { font-family: var(--serif); font-size: 36px; font-weight: 300; margin-bottom: 6px; }
+.ci-header p { font-size: 13px; color: var(--text2); }
+.ci-body { padding: 1.5rem; }
+.ci-label { font-size: 11px; font-weight: 500; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+
+/* MOOD SCROLL */
+.mood-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 2rem;
+  scrollbar-width: none;
+}
+.mood-scroll::-webkit-scrollbar { display: none; }
+.mood-opt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 14px;
+  border: 0.5px solid var(--border2);
+  border-radius: 14px;
+  cursor: pointer;
+  background: var(--s1);
+  transition: all .2s;
+  flex-shrink: 0;
+  min-width: 70px;
+  position: relative;
+}
+.mood-opt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.mood-opt:hover { border-color: var(--border3); }
+.mood-opt.sel {
+  border-color: var(--sage);
+  background: rgba(141,181,160,0.08);
+  box-shadow: 0 4px 20px rgba(141,181,160,0.12);
+}
+.mood-opt .me { font-size: 28px; line-height: 1; }
+.mood-opt .ml { font-size: 11px; color: var(--text2); font-weight: 400; }
+.mood-opt.sel .ml { color: var(--sage); }
+.mood-score {
+  position: absolute;
+  top: 6px; right: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text3);
+}
+.mood-opt.sel .mood-score { color: var(--sage); }
+
+/* VOICE INPUT */
+.voice-zone {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+  transition: border-color .2s;
+}
+.voice-zone:focus-within { border-color: rgba(141,181,160,0.4); }
+.vz-lbl {
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.vz-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); opacity: 0.6; }
+.vz-textarea {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.75;
+  resize: none;
+  outline: none;
+  min-height: 90px;
+}
+.vz-textarea::placeholder { color: var(--text3); }
+.vz-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.vz-count { font-size: 10px; color: var(--text3); }
+
+/* FACTORS */
+.factors-cloud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+.fc {
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  border: 0.5px solid var(--border2);
+  background: var(--s1);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.fc:hover { border-color: var(--border3); color: var(--text); }
+.fc.sel {
+  background: rgba(141,181,160,0.1);
+  border-color: rgba(141,181,160,0.4);
+  color: var(--sage);
+}
+.fc-icon { font-size: 13px; }
+
+/* SLIDERS */
+.slider-section { margin-bottom: 2rem; }
+.sl-row { margin-bottom: 1.25rem; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sl-name { font-size: 13px; font-weight: 400; color: var(--text); }
+.sl-val {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--sage);
+}
+.sl-labels { display: flex; justify-content: space-between; font-size: 10px; color: var(--text3); margin-top: 4px; }
+input[type=range] {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--s3);
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage), var(--teal));
+  cursor: pointer;
+  border: 2.5px solid var(--bg);
+  box-shadow: 0 0 12px rgba(141,181,160,0.5);
+}
+
+/* SUBMIT */
+.ci-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--sage) 0%, var(--teal) 100%);
+  color: #071512;
+  border: none;
+  border-radius: 14px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+.ci-submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+.ci-submit-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(141,181,160,0.25); }
+
+/* ======================== INSIGHTS ======================== */
+#insights { padding-bottom: 80px; overflow-y: auto; }
+.ins-header { padding: 3.5rem 1.5rem 2rem; }
+.ins-header h1 { font-family: var(--serif); font-size: 36px; font-weight: 300; margin-bottom: 6px; }
+.ins-header p { font-size: 13px; color: var(--text2); }
+.ins-body { padding: 0 1.5rem; }
+
+/* MAIN CHART */
+.big-chart-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r2);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.bc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem; }
+.bc-title { font-size: 12px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; }
+.bc-avg { text-align: right; }
+.bc-avg-num { font-family: var(--serif); font-size: 32px; font-weight: 300; color: var(--sage); line-height: 1; }
+.bc-avg-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+.line-chart-wrap { height: 100px; position: relative; }
+.line-chart-wrap svg { width: 100%; height: 100%; overflow: visible; }
+.lc-area { fill: url(#areaGrad); }
+.lc-line { fill: none; stroke: url(#lineGrad); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lc-dot { fill: var(--bg); stroke: var(--sage); stroke-width: 2; cursor: pointer; transition: r .15s; }
+.lc-dot:hover { r: 5; }
+.lc-dot.today-dot { fill: var(--sage); stroke: var(--bg); stroke-width: 2; }
+.lc-labels { display: flex; justify-content: space-between; margin-top: 8px; }
+.lc-label { font-size: 9px; color: var(--text3); text-transform: uppercase; }
+
+/* STAT GRID */
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 1rem; }
+.stat-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+}
+.sc-num {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.sc-lbl { font-size: 11px; color: var(--text2); }
+.sc-sub { font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+/* PATTERN CARDS */
+.pattern-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  margin-bottom: 10px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: all .2s;
+}
+.pattern-card:hover { background: var(--s2); border-color: var(--border3); }
+.pc-icon {
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.pc-sage { background: rgba(141,181,160,0.12); }
+.pc-teal { background: rgba(91,155,173,0.12); }
+.pc-amber { background: rgba(196,146,74,0.12); }
+.pc-rose { background: rgba(196,123,123,0.12); }
+.pc-body { flex: 1; }
+.pc-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.pc-desc { font-size: 12px; color: var(--text2); line-height: 1.65; }
+.pc-conf {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pc-conf-bar {
+  height: 3px;
+  width: 60px;
+  background: var(--s3);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pc-conf-fill { height: 100%; border-radius: 2px; background: var(--sage); }
+
+/* CORRELATION CHART */
+.corr-card {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--r);
+  padding: 1.25rem;
+  margin-bottom: 10px;
+}
+.corr-title { font-size: 11px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem; }
+.corr-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.corr-row:last-child { margin-bottom: 0; }
+.corr-label { font-size: 12px; color: var(--text2); width: 80px; flex-shrink: 0; }
+.corr-bar-wrap { flex: 1; height: 6px; background: var(--s3); border-radius: 3px; overflow: hidden; }
+.corr-bar { height: 100%; border-radius: 3px; transition: width 1s ease; }
+.corr-val { font-size: 11px; font-weight: 500; width: 30px; text-align: right; }
+.corr-pos { background: linear-gradient(90deg, var(--sage), var(--teal)); color: var(--sage); }
+.corr-neg { background: linear-gradient(90deg, var(--rose), var(--amber)); color: var(--rose); }
+
+/* ======================== CHAT ======================== */
+#chat { flex-direction: column; height: 100vh; overflow: hidden; }
+.chat-header {
+  padding: 3.5rem 1.5rem 1.25rem;
+  border-bottom: 0.5px solid var(--border);
+  background: rgba(8,11,15,0.95);
+  backdrop-filter: blur(20px);
+  flex-shrink: 0;
+}
+.ch-top { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.bridge-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(141,181,160,0.2), rgba(91,155,173,0.2));
+  border: 0.5px solid rgba(141,181,160,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  position: relative;
+}
+.bridge-online {
+  position: absolute;
+  bottom: 1px; right: 1px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 1.5px solid var(--bg);
+  animation: pulse 2.5s ease infinite;
+}
+.ch-name { font-family: var(--serif); font-size: 20px; font-weight: 300; }
+.ch-sub { font-size: 11px; color: var(--text3); }
+
+.chat-msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+.chat-msgs::-webkit-scrollbar { width: 3px; }
+.chat-msgs::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+.msg { display: flex; flex-direction: column; max-width: 85%; }
+.msg.user { align-self: flex-end; align-items: flex-end; }
+.msg.ai { align-self: flex-start; }
+.msg-ai-row { display: flex; gap: 8px; align-items: flex-end; }
+.msg-mini-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(141,181,160,0.2), rgba(91,155,173,0.2));
+  border: 0.5px solid rgba(141,181,160,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.bubble {
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.msg.user .bubble {
+  background: rgba(141,181,160,0.14);
+  border: 0.5px solid rgba(141,181,160,0.25);
+  border-radius: 18px 18px 4px 18px;
+  color: var(--text);
+}
+.msg.ai .bubble {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: 18px 18px 18px 4px;
+  color: var(--text);
+}
+.msg-time { font-size: 10px; color: var(--text3); margin-top: 4px; padding: 0 4px; }
+
+.typing-bubble {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 16px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.td { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+.td:nth-child(1) { animation: dotBounce 1.2s ease infinite; }
+.td:nth-child(2) { animation: dotBounce 1.2s ease .15s infinite; }
+.td:nth-child(3) { animation: dotBounce 1.2s ease .3s infinite; }
+
+.chat-suggestions {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 1.5rem 10px;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+.chat-suggestions::-webkit-scrollbar { display: none; }
+.sug {
+  padding: 7px 14px;
+  border: 0.5px solid var(--border2);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--text2);
+  cursor: pointer;
+  white-space: nowrap;
+  background: var(--s1);
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.sug:hover { border-color: var(--sage); color: var(--sage); background: var(--sage-glow); }
+
+.chat-input-area {
+  padding: 10px 1.5rem 16px;
+  border-top: 0.5px solid var(--border);
+  background: rgba(8,11,15,0.95);
+  backdrop-filter: blur(20px);
+  flex-shrink: 0;
+}
+.cai-inner { display: flex; gap: 10px; align-items: flex-end; }
+.chat-textarea {
+  flex: 1;
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: 14px;
+  padding: 11px 16px;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  outline: none;
+  resize: none;
+  max-height: 110px;
+  line-height: 1.5;
+  transition: border-color .2s;
+  min-height: 44px;
+}
+.chat-textarea:focus { border-color: rgba(141,181,160,0.4); }
+.chat-textarea::placeholder { color: var(--text3); }
+.send-btn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage), var(--teal));
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all .2s;
+  box-shadow: 0 4px 14px rgba(141,181,160,0.25);
+}
+.send-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(141,181,160,0.35); }
+.send-btn:active { transform: scale(0.96); }
+.send-btn svg { width: 18px; height: 18px; fill: #071512; }
+
+/* ======================== PROFILE ======================== */
+#profile { padding-bottom: 80px; overflow-y: auto; }
+.prof-header {
+  padding: 3.5rem 1.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.prof-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(141,181,160,0.06) 0%, transparent 60%);
+}
+.prof-avatar-wrap { display: flex; align-items: flex-end; gap: 1.25rem; margin-bottom: 1rem; }
+.prof-avatar {
+  width: 76px; height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(141,181,160,0.2), rgba(91,155,173,0.15));
+  border: 1px solid rgba(141,181,160,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 300;
+  color: var(--sage);
+  box-shadow: 0 0 40px rgba(141,181,160,0.1);
+  animation: float 4s ease infinite;
+}
+.prof-info { padding-bottom: 6px; }
+.prof-name { font-family: var(--serif); font-size: 26px; font-weight: 300; margin-bottom: 3px; }
+.prof-since { font-size: 12px; color: var(--text3); }
+
+.prof-body { padding: 0 1.5rem; }
+.prof-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+.ps { background: var(--s1); border: 0.5px solid var(--border); border-radius: var(--r); padding: 1rem; text-align: center; }
+.ps-n { font-family: var(--serif); font-size: 30px; font-weight: 300; line-height: 1; margin-bottom: 4px; }
+.ps-l { font-size: 10px; color: var(--text3); letter-spacing: 0.05em; }
+.ps-n.sage { color: var(--sage); }
+.ps-n.amber { color: var(--amber); }
+
+.settings-group { margin-bottom: 1.5rem; }
+.sg-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; }
+.sr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--s1);
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: background .15s;
+}
+.sr:hover { background: var(--s2); }
+.sr-left { display: flex; align-items: center; gap: 12px; }
+.sr-icon { font-size: 16px; width: 20px; text-align: center; }
+.sr-label { font-size: 13.5px; color: var(--text); }
+.sr-right { display: flex; align-items: center; gap: 8px; }
+.sr-val { font-size: 12px; color: var(--text3); }
+.sr-arrow { color: var(--text3); font-size: 16px; }
+
+.toggle {
+  width: 42px; height: 24px;
+  border-radius: 12px;
+  background: var(--s3);
+  border: 0.5px solid var(--border2);
+  position: relative;
+  cursor: pointer;
+  transition: background .25s, border-color .25s;
+  flex-shrink: 0;
+}
+.toggle.on { background: var(--sage); border-color: var(--sage); }
+.tg-thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--text);
+  transition: left .25s, box-shadow .25s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle.on .tg-thumb { left: 21px; box-shadow: 0 1px 6px rgba(141,181,160,0.4); }
+
+/* ======================== MISC ======================== */
+.toast {
+  position: fixed;
+  bottom: 88px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--s2);
+  border: 0.5px solid var(--border2);
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 13px;
+  color: var(--text);
+  z-index: 900;
+  opacity: 0;
+  transition: all .3s ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(4px);
+  z-index: 600;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; animation: scaleIn .3s ease both; }
+.modal-sheet {
+  background: var(--s1);
+  border: 0.5px solid var(--border2);
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 540px;
+  padding: 1.5rem;
+  max-height: 75vh;
+  overflow-y: auto;
+  animation: fadeUp .3s ease both;
+}
+.mh { width: 36px; height: 4px; border-radius: 2px; background: var(--border2); margin: 0 auto 1.5rem; }
+.mt { font-family: var(--serif); font-size: 26px; font-weight: 300; margin-bottom: 8px; }
+.md { font-size: 13.5px; color: var(--text2); line-height: 1.75; margin-bottom: 1.5rem; }
+.close-modal {
+  width: 100%;
+  padding: 13px;
+  background: transparent;
+  border: 0.5px solid var(--border2);
+  border-radius: 12px;
+  color: var(--text2);
+  font-family: var(--sans);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.close-modal:hover { border-color: var(--border3); color: var(--text); background: var(--s2); }
+
+/* CHECKIN SUCCESS */
+.ci-success {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+.ci-success.show { display: flex; animation: scaleIn .4s ease both; }
+.ci-success-ring {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 40px rgba(141,181,160,0.2);
+  animation: ringPulse 2s ease;
+}
+.ci-success h2 { font-family: var(--serif); font-size: 28px; font-weight: 300; margin-bottom: 8px; }
+.ci-success p { font-size: 13px; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
+.ai-insight-box {
+  background: var(--s1);
+  border: 0.5px solid rgba(141,181,160,0.3);
+  border-radius: 16px;
+  padding: 1.25rem;
+  width: 100%;
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+.aib-label { font-size: 10px; color: var(--sage); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.aib-text { font-size: 13px; color: var(--text); line-height: 1.7; }
+.loading-dots { display: flex; gap: 4px; align-items: center; }
+.ld { width: 5px; height: 5px; border-radius: 50%; background: var(--sage); }
+.ld:nth-child(1) { animation: dotBounce 1.2s ease infinite; }
+.ld:nth-child(2) { animation: dotBounce 1.2s ease .15s infinite; }
+.ld:nth-child(3) { animation: dotBounce 1.2s ease .3s infinite; }
+
+/* scrollbar global */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- SVG DEFS (global) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8DB5A0"/>
+      <stop offset="100%" stop-color="#5B9BAD"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8DB5A0"/>
+      <stop offset="100%" stop-color="#5B9BAD"/>
+    </linearGradient>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8DB5A0" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#8DB5A0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- ======================== ONBOARDING ======================== -->
+<div class="screen active" id="ob">
+  <div class="ob-bg"></div>
+  <div class="ob-logo-wrap">
+    <span class="ob-logo">MindBridge</span>
+    <span class="ob-sub">a ponte para se conhecer</span>
+  </div>
+  <div class="ob-steps">
+    <div class="ob-progress" id="ob-progress">
+      <div class="ob-dot done" id="odot0"></div>
+      <div class="ob-dot" id="odot1"></div>
+      <div class="ob-dot" id="odot2"></div>
+    </div>
+
+    <!-- step 0 -->
+    <div class="ob-step active" id="ob-s0">
+      <h2>Bem-vindo.<br>Como te chamamos?</h2>
+      <p>Seu diário de bem-estar pessoal. A IA que te acompanha todos os dias e descobre padrões que você mesmo não percebe.</p>
+      <input class="glass-input" id="name-inp" type="text" placeholder="Seu nome..." maxlength="30"/>
+      <button class="btn-sage" onclick="obNext(0)">Continuar →</button>
+    </div>
+
+    <!-- step 1 -->
+    <div class="ob-step" id="ob-s1">
+      <h2>Como você está<br><em style="font-style:italic; color: var(--sage);">agora mesmo?</em></h2>
+      <p>Seja honesto. Ninguém vai ver além de você.</p>
+      <div class="ob-emoji-grid" id="ob-mood">
+        <div class="ob-emoji-opt" data-mood="😢" data-label="Péssimo" data-score="1" onclick="obSelectMood(this)"><span class="e">😢</span><span class="l">Péssimo</span></div>
+        <div class="ob-emoji-opt" data-mood="😔" data-label="Mal" data-score="3" onclick="obSelectMood(this)"><span class="e">😔</span><span class="l">Mal</span></div>
+        <div class="ob-emoji-opt sel" data-mood="😐" data-label="Neutro" data-score="5" onclick="obSelectMood(this)"><span class="e">😐</span><span class="l">Neutro</span></div>
+        <div class="ob-emoji-opt" data-mood="😊" data-label="Bem" data-score="7" onclick="obSelectMood(this)"><span class="e">😊</span><span class="l">Bem</span></div>
+        <div class="ob-emoji-opt" data-mood="😄" data-label="Ótimo" data-score="9" onclick="obSelectMood(this)"><span class="e">😄</span><span class="l">Ótimo</span></div>
+        <div class="ob-emoji-opt" data-mood="🔥" data-label="Incrível" data-score="10" onclick="obSelectMood(this)"><span class="e">🔥</span><span class="l">Incrível</span></div>
+      </div>
+      <button class="btn-sage" onclick="obNext(1)">Continuar →</button>
+    </div>
+
+    <!-- step 2 -->
+    <div class="ob-step" id="ob-s2">
+      <h2>Tudo pronto,<br><em style="font-style:italic; color: var(--sage);" id="ob-name-final">—</em>.</h2>
+      <p>Você registrou seu primeiro check-in. A partir de agora, quanto mais você usar, mais inteligente a Bridge fica sobre você. Que tal começar?</p>
+      <button class="btn-sage" onclick="startApp()">Entrar no MindBridge →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== HOME ======================== -->
+<div class="screen" id="home">
+  <div class="home-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-greeting" id="h-greeting">Bom dia</div>
+    <div class="hero-name">Olá, <em id="h-name">—</em></div>
+    <div class="hero-chips">
+      <span class="chip sage">🔥 <span id="h-streak">7</span> dias</span>
+      <span class="chip teal" id="h-mood-chip">😌 Tranquilo</span>
+      <span class="chip amber">💡 4 insights novos</span>
+    </div>
+  </div>
+
+  <div class="mood-ring-section">
+    <div class="mood-ring-card" onclick="goTo('checkin')">
+      <div class="ring-visual">
+        <svg class="ring-svg" viewBox="0 0 88 88">
+          <circle class="ring-track" cx="44" cy="44" r="36"/>
+          <circle class="ring-fill" cx="44" cy="44" r="36" id="ring-fill-circle"/>
+        </svg>
+        <div class="ring-emoji" id="ring-emoji">😌</div>
+      </div>
+      <div class="ring-info">
+        <div class="ring-label" id="ring-label">Tranquilo</div>
+        <div class="ring-sub">Humor de hoje · <span id="ring-score">6</span>/10</div>
+        <div class="ring-cta">✦ Atualizar check-in</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="week-section">
+    <div class="section-head">
+      <span class="section-title">Esta semana</span>
+      <span class="section-link" onclick="goTo('insights')">Ver tudo →</span>
+    </div>
+    <div class="week-row" id="week-row"></div>
+  </div>
+
+  <div class="home-section" style="padding:0 1.5rem; margin-bottom:1.5rem;">
+    <div class="section-head">
+      <span class="section-title">Insights</span>
+    </div>
+    <div class="insight-card ic-sage" onclick="openModal('m1')">
+      <div class="ic-top"><span class="ic-tag">Padrão detectado</span><span class="ic-icon">🔍</span></div>
+      <div class="ic-text">Você fica <em>mais ansioso às segundas-feiras</em> após reuniões de planejamento. A próxima é amanhã.</div>
+      <div class="ic-footer"><span class="ic-action">Toque para ver detalhes ›</span></div>
+    </div>
+    <div class="insight-card ic-teal" onclick="openModal('m2')">
+      <div class="ic-top"><span class="ic-tag">Sono & humor</span><span class="ic-icon">🌙</span></div>
+      <div class="ic-text">Seus melhores dias vieram após <em>mais de 7h de sono</em>. Ontem você dormiu 6h20 — fique atento hoje.</div>
+      <div class="ic-footer"><span class="ic-action">Ver correlação ›</span></div>
+    </div>
+    <div class="insight-card ic-amber" onclick="openModal('m3')">
+      <div class="ic-top"><span class="ic-tag">Linguagem</span><span class="ic-icon">💬</span></div>
+      <div class="ic-text">A palavra <em>"cansaço"</em> apareceu em 5 dos seus últimos 7 check-ins. Isso pode ser um sinal importante.</div>
+      <div class="ic-footer"><span class="ic-action">Conversar com a Bridge ›</span></div>
+    </div>
+  </div>
+
+  <div class="home-section" style="padding:0 1.5rem; margin-bottom:1.5rem;">
+    <div class="mini-chart-card">
+      <div class="mc-title">Humor · últimos 7 dias</div>
+      <div class="mc-bars" id="mini-bars"></div>
+    </div>
+  </div>
+
+  <div class="quick-section">
+    <div class="section-head"><span class="section-title">Acesso rápido</span></div>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="goTo('checkin')">
+        <div class="qc-icon">✍️</div>
+        <div class="qc-label">Check-in</div>
+        <div class="qc-sub">Registrar agora</div>
+      </div>
+      <div class="quick-card" onclick="goTo('chat')">
+        <div class="qc-icon">🌿</div>
+        <div class="qc-label">Bridge IA</div>
+        <div class="qc-sub">Conversar</div>
+      </div>
+      <div class="quick-card" onclick="goTo('insights')">
+        <div class="qc-icon">📊</div>
+        <div class="qc-label">Padrões</div>
+        <div class="qc-sub">Ver análises</div>
+      </div>
+      <div class="quick-card" onclick="showToast('Relatório em breve disponível!')">
+        <div class="qc-icon">📄</div>
+        <div class="qc-label">Relatório</div>
+        <div class="qc-sub">Para terapeuta</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== CHECK-IN ======================== -->
+<div class="screen" id="checkin">
+  <div id="ci-form">
+    <div class="ci-header">
+      <h1>Check-in</h1>
+      <p id="ci-date-label">Segunda-feira · agora</p>
+    </div>
+    <div class="ci-body">
+      <div class="ci-label">Como você está?</div>
+      <div class="mood-scroll" id="ci-mood-scroll">
+        <div class="mood-opt" data-mood="😭" data-label="Horrível" data-score="1" onclick="ciSelectMood(this)">
+          <div class="mood-score">1</div><span class="me">😭</span><span class="ml">Horrível</span>
+        </div>
+        <div class="mood-opt" data-mood="😢" data-label="Péssimo" data-score="2" onclick="ciSelectMood(this)">
+          <div class="mood-score">2</div><span class="me">😢</span><span class="ml">Péssimo</span>
+        </div>
+        <div class="mood-opt" data-mood="😔" data-label="Mal" data-score="3" onclick="ciSelectMood(this)">
+          <div class="mood-score">3</div><span class="me">😔</span><span class="ml">Mal</span>
+        </div>
+        <div class="mood-opt" data-mood="😟" data-label="Baixo" data-score="4" onclick="ciSelectMood(this)">
+          <div class="mood-score">4</div><span class="me">😟</span><span class="ml">Baixo</span>
+        </div>
+        <div class="mood-opt sel" data-mood="😐" data-label="Neutro" data-score="5" onclick="ciSelectMood(this)">
+          <div class="mood-score">5</div><span class="me">😐</span><span class="ml">Neutro</span>
+        </div>
+        <div class="mood-opt" data-mood="😌" data-label="Ok" data-score="6" onclick="ciSelectMood(this)">
+          <div class="mood-score">6</div><span class="me">😌</span><span class="ml">Ok</span>
+        </div>
+        <div class="mood-opt" data-mood="🙂" data-label="Bem" data-score="7" onclick="ciSelectMood(this)">
+          <div class="mood-score">7</div><span class="me">🙂</span><span class="ml">Bem</span>
+        </div>
+        <div class="mood-opt" data-mood="😊" data-label="Ótimo" data-score="8" onclick="ciSelectMood(this)">
+          <div class="mood-score">8</div><span class="me">😊</span><span class="ml">Ótimo</span>
+        </div>
+        <div class="mood-opt" data-mood="😄" data-label="Incrível" data-score="9" onclick="ciSelectMood(this)">
+          <div class="mood-score">9</div><span class="me">😄</span><span class="ml">Incrível</span>
+        </div>
+        <div class="mood-opt" data-mood="🔥" data-label="No topo" data-score="10" onclick="ciSelectMood(this)">
+          <div class="mood-score">10</div><span class="me">🔥</span><span class="ml">No topo</span>
+        </div>
+      </div>
+
+      <div class="ci-label">Como foi seu dia?</div>
+      <div class="voice-zone">
+        <div class="vz-lbl"><div class="vz-dot"></div>Escreva à vontade</div>
+        <textarea class="vz-textarea" id="ci-text" placeholder="Pode contar tudo... reunião que pesou, momento de alegria, pensamento que ficou preso na cabeça." rows="4" oninput="updateCharCount(this)"></textarea>
+        <div class="vz-footer"><span class="vz-count" id="ci-char-count">0 palavras</span></div>
+      </div>
+
+      <div class="ci-label">O que influenciou?</div>
+      <div class="factors-cloud">
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">💼</span>Trabalho</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">🌙</span>Sono</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">🏃</span>Exercício</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">🥗</span>Alimentação</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">👨‍👩‍👧</span>Família</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">❤️</span>Relacionamento</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">💸</span>Finanças</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">🏥</span>Saúde</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">🧘</span>Meditação</div>
+        <div class="fc" onclick="toggleFc(this)"><span class="fc-icon">📱</span>Redes sociais</div>
+      </div>
+
+      <div class="ci-label">Níveis</div>
+      <div class="slider-section">
+        <div class="sl-row">
+          <div class="sl-head">
+            <span class="sl-name">Energia</span>
+            <span class="sl-val" id="sv-energia">6</span>
+          </div>
+          <input type="range" min="1" max="10" value="6" oninput="updateSlider('energia',this.value)" id="sl-energia"/>
+          <div class="sl-labels"><span>Esgotado</span><span>Energizado</span></div>
+        </div>
+        <div class="sl-row">
+          <div class="sl-head">
+            <span class="sl-name">Ansiedade</span>
+            <span class="sl-val" id="sv-ansiedade">4</span>
+          </div>
+          <input type="range" min="1" max="10" value="4" oninput="updateSlider('ansiedade',this.value)" id="sl-ansiedade"/>
+          <div class="sl-labels"><span>Calmo</span><span>Muito ansioso</span></div>
+        </div>
+        <div class="sl-row">
+          <div class="sl-head">
+            <span class="sl-name">Sono ontem (h)</span>
+            <span class="sl-val" id="sv-sono">7</span>
+          </div>
+          <input type="range" min="3" max="12" value="7" oninput="updateSlider('sono',this.value)" id="sl-sono"/>
+          <div class="sl-labels"><span>3h</span><span>12h</span></div>
+        </div>
+      </div>
+
+      <button class="ci-submit-btn" onclick="submitCheckin()">Registrar e ver insight da IA →</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS STATE -->
+  <div class="ci-success" id="ci-success">
+    <div class="ci-success-ring" id="ci-success-emoji">😌</div>
+    <h2>Check-in registrado!</h2>
+    <p>A Bridge analisou seu histórico e tem algo a dizer.</p>
+    <div class="ai-insight-box">
+      <div class="aib-label">
+        <span>🌿</span> Insight da Bridge
+        <div class="loading-dots" id="ci-loading"><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
+      </div>
+      <div class="aib-text" id="ci-ai-insight" style="display:none"></div>
+    </div>
+    <button class="btn-sage" onclick="goTo('home')">Voltar para início</button>
+  </div>
+</div>
+
+<!-- ======================== INSIGHTS ======================== -->
+<div class="screen" id="insights">
+  <div class="ins-header">
+    <h1>Seus padrões</h1>
+    <p>Baseado em <span id="ins-days">21</span> dias de histórico.</p>
+  </div>
+  <div class="ins-body">
+    <div class="big-chart-card">
+      <div class="bc-head">
+        <div>
+          <div class="bc-title">Humor · últimos 21 dias</div>
+        </div>
+        <div class="bc-avg">
+          <div class="bc-avg-num" id="bc-avg-num">6.4</div>
+          <div class="bc-avg-lbl">média</div>
+        </div>
+      </div>
+      <div class="line-chart-wrap">
+        <svg id="line-chart-svg" viewBox="0 0 320 90" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="lc-labels" id="lc-labels"></div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="sc-num sage" id="sc-streak">7</div>
+        <div class="sc-lbl">dias consecutivos</div>
+        <div class="sc-sub">recorde: 12 dias</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-num" id="sc-best">Quarta</div>
+        <div class="sc-lbl">melhor dia da semana</div>
+        <div class="sc-sub">média 7.8/10</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-num sage" id="sc-checkins">21</div>
+        <div class="sc-lbl">check-ins feitos</div>
+        <div class="sc-sub">este mês</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-num" style="color: var(--rose)">Segunda</div>
+        <div class="sc-lbl">dia mais difícil</div>
+        <div class="sc-sub">média 4.2/10</div>
+      </div>
+    </div>
+
+    <div class="corr-card">
+      <div class="corr-title">Correlação com humor</div>
+      <div class="corr-row">
+        <span class="corr-label">Exercício</span>
+        <div class="corr-bar-wrap"><div class="corr-bar corr-pos" style="width:82%"></div></div>
+        <span class="corr-val corr-pos" style="color:var(--sage)">+82%</span>
+      </div>
+      <div class="corr-row">
+        <span class="corr-label">Sono 7h+</span>
+        <div class="corr-bar-wrap"><div class="corr-bar corr-pos" style="width:78%"></div></div>
+        <span class="corr-val" style="color:var(--sage)">+78%</span>
+      </div>
+      <div class="corr-row">
+        <span class="corr-label">Meditação</span>
+        <div class="corr-bar-wrap"><div class="corr-bar corr-pos" style="width:65%"></div></div>
+        <span class="corr-val" style="color:var(--teal)">+65%</span>
+      </div>
+      <div class="corr-row">
+        <span class="corr-label">Redes soc.</span>
+        <div class="corr-bar-wrap"><div class="corr-bar corr-neg" style="width:55%"></div></div>
+        <span class="corr-val" style="color:var(--rose)">−55%</span>
+      </div>
+      <div class="corr-row">
+        <span class="corr-label">Pouco sono</span>
+        <div class="corr-bar-wrap"><div class="corr-bar corr-neg" style="width:70%"></div></div>
+        <span class="corr-val" style="color:var(--rose)">−70%</span>
+      </div>
+    </div>
+
+    <div class="section-title" style="margin-bottom:12px;">Padrões identificados pela IA</div>
+    <div class="pattern-card" onclick="openModal('pm1')">
+      <div class="pc-icon pc-sage">🌙</div>
+      <div class="pc-body">
+        <div class="pc-title">Sono impacta diretamente seu humor</div>
+        <div class="pc-desc">Noites com +7h correlacionam com 82% dos dias positivos. Noites com -6h com 70% dos dias baixos.</div>
+        <div class="pc-conf"><span>Confiança</span><div class="pc-conf-bar"><div class="pc-conf-fill" style="width:88%"></div></div><span style="color:var(--sage)">88%</span></div>
+      </div>
+    </div>
+    <div class="pattern-card" onclick="openModal('pm2')">
+      <div class="pc-icon pc-rose">📅</div>
+      <div class="pc-body">
+        <div class="pc-title">Segundas são seu ponto de queda</div>
+        <div class="pc-desc">Das últimas 4 segundas, 3 foram classificadas como "baixo" ou "mal". Padrão consistente há 3 semanas.</div>
+        <div class="pc-conf"><span>Confiança</span><div class="pc-conf-bar"><div class="pc-conf-fill" style="width:75%"></div></div><span style="color:var(--sage)">75%</span></div>
+      </div>
+    </div>
+    <div class="pattern-card" onclick="openModal('pm3')">
+      <div class="pc-icon pc-teal">🏃</div>
+      <div class="pc-body">
+        <div class="pc-title">Exercício eleva humor por 2 dias</div>
+        <div class="pc-desc">Quando você registra exercício, os 2 dias seguintes têm humor 40% acima da sua média histórica.</div>
+        <div class="pc-conf"><span>Confiança</span><div class="pc-conf-bar"><div class="pc-conf-fill" style="width:92%"></div></div><span style="color:var(--sage)">92%</span></div>
+      </div>
+    </div>
+    <div class="pattern-card" onclick="openModal('pm4')">
+      <div class="pc-icon pc-amber">💬</div>
+      <div class="pc-body">
+        <div class="pc-title">Linguagem está mudando</div>
+        <div class="pc-desc">Suas entradas usam cada vez mais palavras de cansaço e pressão. Frequência aumentou 60% nas últimas 2 semanas.</div>
+        <div class="pc-conf"><span>Confiança</span><div class="pc-conf-bar"><div class="pc-conf-fill" style="width:80%"></div></div><span style="color:var(--sage)">80%</span></div>
+      </div>
+    </div>
+  </div>
+  <div style="height: 1.5rem;"></div>
+</div>
+
+<!-- ======================== CHAT ======================== -->
+<div class="screen" id="chat">
+  <div class="chat-header">
+    <div class="ch-top">
+      <div class="bridge-avatar">🌿<div class="bridge-online"></div></div>
+      <div>
+        <div class="ch-name">Bridge</div>
+        <div class="ch-sub">Sua assistente pessoal · sempre online</div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-msgs" id="chat-msgs">
+    <div class="msg ai">
+      <div class="msg-ai-row">
+        <div class="msg-mini-avatar">🌿</div>
+        <div class="bubble">Olá! Sou a Bridge. Conheço seu histórico de check-ins e estou aqui para te ajudar a entender seus padrões emocionais. O que está na sua mente hoje?</div>
+      </div>
+      <div class="msg-time">agora</div>
+    </div>
+    <div class="msg ai">
+      <div class="msg-ai-row">
+        <div class="msg-mini-avatar">🌿</div>
+        <div class="bubble">Notei que você está em uma sequência de <strong>7 dias</strong> de check-in — isso é incrível. Também vi que a palavra "cansaço" apareceu bastante nas suas entradas recentes. Quer conversar sobre isso?</div>
+      </div>
+      <div class="msg-time">agora</div>
+    </div>
+  </div>
+  <div class="chat-suggestions" id="chat-sugs">
+    <div class="sug" onclick="useSug(this)">Por que me sinto cansado?</div>
+    <div class="sug" onclick="useSug(this)">Como melhorar meu sono?</div>
+    <div class="sug" onclick="useSug(this)">Qual foi meu melhor dia?</div>
+    <div class="sug" onclick="useSug(this)">Me dê um insight sobre este mês</div>
+    <div class="sug" onclick="useSug(this)">Como reduzir minha ansiedade?</div>
+  </div>
+  <div class="chat-input-area">
+    <div class="cai-inner">
+      <textarea class="chat-textarea" id="chat-inp" placeholder="Escreva para a Bridge..." rows="1" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="send-btn" onclick="sendMsg()">
+        <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PROFILE ======================== -->
+<div class="screen" id="profile">
+  <div class="prof-header">
+    <div class="prof-bg"></div>
+    <div class="prof-avatar-wrap">
+      <div class="prof-avatar" id="prof-av">—</div>
+      <div class="prof-info">
+        <div class="prof-name" id="prof-name">—</div>
+        <div class="prof-since">Membro desde abril de 2025</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="chip sage">🔥 7 dias de sequência</span>
+      <span class="chip amber">⭐ 21 check-ins</span>
+    </div>
+  </div>
+  <div class="prof-body">
+    <div class="prof-stats">
+      <div class="ps"><div class="ps-n sage">7</div><div class="ps-l">sequência atual</div></div>
+      <div class="ps"><div class="ps-n">21</div><div class="ps-l">check-ins feitos</div></div>
+      <div class="ps"><div class="ps-n amber">4</div><div class="ps-l">padrões achados</div></div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-label">Notificações</div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">🔔</span><span class="sr-label">Check-in diário</span></div><div class="toggle on" onclick="togThis(this)"><div class="tg-thumb"></div></div></div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">💡</span><span class="sr-label">Insights semanais</span></div><div class="toggle on" onclick="togThis(this)"><div class="tg-thumb"></div></div></div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">⚠️</span><span class="sr-label">Alertas de padrão</span></div><div class="toggle" onclick="togThis(this)"><div class="tg-thumb"></div></div></div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-label">Integrações</div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">🌙</span><span class="sr-label">Sincronizar sono (Health)</span></div><div class="toggle on" onclick="togThis(this)"><div class="tg-thumb"></div></div></div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">📅</span><span class="sr-label">Google Calendar</span></div><div class="toggle" onclick="togThis(this)"><div class="tg-thumb"></div></div></div>
+      <div class="sr" onclick="showToast('Compartilhamento ativado!')"><div class="sr-left"><span class="sr-icon">🩺</span><span class="sr-label">Compartilhar com terapeuta</span></div><div class="sr-right"><span class="sr-val">Desativado</span><span class="sr-arrow">›</span></div></div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-label">Dados</div>
+      <div class="sr" onclick="showToast('Em breve disponível!')"><div class="sr-left"><span class="sr-icon">📄</span><span class="sr-label">Exportar relatório PDF</span></div><div class="sr-right"><span class="sr-arrow">›</span></div></div>
+      <div class="sr" onclick="showToast('Histórico completo em breve!')"><div class="sr-left"><span class="sr-icon">📁</span><span class="sr-label">Ver histórico completo</span></div><div class="sr-right"><span class="sr-arrow">›</span></div></div>
+      <div class="sr" onclick="clearData()"><div class="sr-left"><span class="sr-icon">🗑️</span><span class="sr-label" style="color:var(--rose)">Limpar dados e reiniciar</span></div><div class="sr-right"><span class="sr-arrow" style="color:var(--rose)">›</span></div></div>
+    </div>
+
+    <div class="settings-group">
+      <div class="sg-label">Plano</div>
+      <div class="sr"><div class="sr-left"><span class="sr-icon">✨</span><span class="sr-label">Plano atual</span></div><div class="sr-right"><span class="sr-val" style="color:var(--sage)">Gratuito</span></div></div>
+      <div class="sr" onclick="showToast('MindBridge Pro em breve!')"><div class="sr-left"><span class="sr-icon">🚀</span><span class="sr-label">Upgrade para Pro</span></div><div class="sr-right"><span class="sr-val" style="color:var(--amber)">R$49/mês</span><span class="sr-arrow">›</span></div></div>
+    </div>
+  </div>
+  <div style="height:1.5rem;"></div>
+</div>
+
+<!-- ======================== BOTTOM NAV ======================== -->
+<nav class="bottom-nav" id="bnav">
+  <button class="nb active" id="nb-home" onclick="goTo('home')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Início
+  </button>
+  <button class="nb" id="nb-checkin" onclick="goTo('checkin')">
+    <div class="nb-indicator show" id="nb-ci-dot"></div>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Check-in
+  </button>
+  <button class="nb" id="nb-insights" onclick="goTo('insights')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Padrões
+  </button>
+  <button class="nb" id="nb-chat" onclick="goTo('chat')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    Bridge
+  </button>
+  <button class="nb" id="nb-profile" onclick="goTo('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Perfil
+  </button>
+</nav>
+
+<!-- ======================== MODALS ======================== -->
+<div class="modal-overlay" id="m1"><div class="modal-sheet"><div class="mh"></div><div class="mt">Ansiedade às segundas</div><div class="md">Em 75% das suas segundas-feiras, seu humor ficou pelo menos 2 pontos abaixo da sua média semanal.<br><br>A correlação mais forte é com reuniões de planejamento no calendário. Quando você registra "trabalho" como fator no domingo, as chances de uma segunda difícil sobem 60%.<br><br><strong style="color:var(--sage)">Sugestão:</strong> Experimente 15 minutos de caminhada antes da reunião de segunda. Nos 3 casos em que fez isso, seu humor ficou na média.</div><button class="close-modal" onclick="closeModal('m1')">Fechar</button></div></div>
+<div class="modal-overlay" id="m2"><div class="modal-sheet"><div class="mh"></div><div class="mt">Sono e humor: sua correlação</div><div class="md">Correlação detectada: <strong style="color:var(--sage)">0.78</strong> — muito alta.<br><br>Dias com 7h+ de sono → humor médio de 7.2/10<br>Dias com menos de 6h → humor médio de 4.8/10<br><br>Ontem você dormiu 6h20. Fique atento ao seu humor hoje — e considere dormir mais cedo esta semana.</div><button class="close-modal" onclick="closeModal('m2')">Fechar</button></div></div>
+<div class="modal-overlay" id="m3"><div class="modal-sheet"><div class="mh"></div><div class="mt">Sua linguagem mudou</div><div class="md">A Bridge analisou o texto dos seus check-ins e detectou uma mudança no vocabulário nas últimas 2 semanas.<br><br>Palavras como "cansado", "pesado", "difícil" e "pressão" aparecem com frequência 60% maior do que no mês anterior.<br><br>Isso não é diagnóstico — mas pode indicar que algo precisa de atenção. Que tal conversar com a Bridge sobre isso?</div><button class="close-modal" onclick="closeModal('m3'); goTo('chat')">Conversar com a Bridge →</button><br/><br/><button class="close-modal" onclick="closeModal('m3')">Fechar</button></div></div>
+<div class="modal-overlay" id="pm1"><div class="modal-sheet"><div class="mh"></div><div class="mt">Sono & humor</div><div class="md">Baseado nos seus últimos 21 check-ins com dados de sono, a correlação entre horas dormidas e humor do dia seguinte é de 0.78 — significativamente alta.<br><br>Seus dias positivos tiveram em média 7h14min de sono. Seus dias negativos: 5h48min em média. A diferença de apenas 1h26min separa um bom dia de um dia difícil para você especificamente.</div><button class="close-modal" onclick="closeModal('pm1')">Fechar</button></div></div>
+<div class="modal-overlay" id="pm2"><div class="modal-sheet"><div class="mh"></div><div class="mt">Segundas difíceis</div><div class="md">Das últimas 4 segundas, 3 ficaram entre as 5 piores pontuações da semana. A média de humor às segundas é 4.2/10 — contra 6.8/10 no restante da semana.<br><br>Possíveis gatilhos: reuniões de planejamento, antecipação da semana e menor tempo de sono no domingo à noite.</div><button class="close-modal" onclick="closeModal('pm2')">Fechar</button></div></div>
+<div class="modal-overlay" id="pm3"><div class="modal-sheet"><div class="mh"></div><div class="mt">Exercício como catalisador</div><div class="md">Padrão com 92% de confiança: nos dias em que você registra exercício, e nos 2 dias seguintes, seu humor médio sobe de 6.1 para 8.6/10.<br><br>Esse é seu fator positivo mais poderoso. Você registrou exercício em apenas 3 dos últimos 14 dias — imagina o potencial se fosse mais frequente.</div><button class="close-modal" onclick="closeModal('pm3')">Fechar</button></div></div>
+<div class="modal-overlay" id="pm4"><div class="modal-sheet"><div class="mh"></div><div class="mt">Mudança de linguagem</div><div class="md">Análise semântica dos seus check-ins nas últimas 2 semanas detectou um aumento de 60% em palavras associadas a cansaço, pressão e sobrecarga.<br><br>Este não é um diagnóstico médico. Mas é um sinal que merece atenção. Considere compartilhar este insight com um profissional de saúde mental.</div><button class="close-modal" onclick="closeModal('pm4')">Fechar</button></div></div>
+
+<script>
+// ======================== STATE ========================
+let state = {
+  name: '', mood: { emoji:'😐', label:'Neutro', score:5 },
+  obMood: { emoji:'😐', label:'Neutro', score:5 },
+  streak: 7, checkins: 21
+};
+
+const MOOD_DATA = [5,3,6,7,4,8,6,5,7,8,6,4,7,6,5,8,7,6,7,8,6];
+const WEEK_DATA = [
+  {d:'Dom',e:'😔',s:3,score:3},
+  {d:'Seg',e:'😟',s:4,score:4},
+  {d:'Ter',e:'😊',s:8,score:8},
+  {d:'Qua',e:'😄',s:9,score:9},
+  {d:'Qui',e:'😌',s:6,score:6},
+  {d:'Sex',e:'😊',s:7,score:7},
+  {d:'Sáb',e:'',s:0,score:0,today:true}
+];
+
+// ======================== ONBOARDING ========================
+let obStep = 0;
+function obSelectMood(el) {
+  document.querySelectorAll('.ob-emoji-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  state.obMood = {emoji: el.dataset.mood, label: el.dataset.label, score: parseInt(el.dataset.score)};
+}
+function obNext(step) {
+  if (step === 0) {
+    const n = document.getElementById('name-inp').value.trim();
+    if (!n) { document.getElementById('name-inp').style.borderColor='var(--rose)'; return; }
+    state.name = n;
+    document.getElementById('ob-name-final').textContent = n;
+  }
+  document.getElementById('ob-s'+step).classList.remove('active');
+  obStep = step + 1;
+  document.getElementById('ob-s'+obStep).classList.add('active');
+  document.getElementById('odot'+obStep).classList.add('done');
+}
+function startApp() {
+  state.mood = state.obMood;
+  localStorage.setItem('mb_v2', JSON.stringify(state));
+  initApp();
+  document.getElementById('ob').classList.remove('active');
+  document.getElementById('home').classList.add('active');
+  document.getElementById('bnav').style.display = 'flex';
+}
+
+// ======================== INIT ========================
+function initApp() {
+  applyState();
+  buildWeek();
+  buildMiniBars();
+  buildLineChart();
+  setCiDate();
+}
+function applyState() {
+  const greet = new Date().getHours() < 12 ? 'Bom dia' : new Date().getHours() < 18 ? 'Boa tarde' : 'Boa noite';
+  document.getElementById('h-greeting').textContent = greet;
+  document.getElementById('h-name').textContent = state.name;
+  document.getElementById('prof-name').textContent = state.name;
+  document.getElementById('h-streak').textContent = state.streak;
+  const ini = state.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('prof-av').textContent = ini;
+  updateMoodDisplay();
+}
+function updateMoodDisplay() {
+  document.getElementById('ring-emoji').textContent = state.mood.emoji;
+  document.getElementById('ring-label').textContent = state.mood.label;
+  document.getElementById('ring-score').textContent = state.mood.score;
+  document.getElementById('h-mood-chip').textContent = state.mood.emoji + ' ' + state.mood.label;
+  const offset = 226 - (226 * state.mood.score / 10);
+  document.getElementById('ring-fill-circle').style.strokeDashoffset = offset;
+}
+function buildWeek() {
+  const row = document.getElementById('week-row');
+  row.innerHTML = '';
+  WEEK_DATA.forEach(d => {
+    const col = document.createElement('div');
+    col.className = 'wday';
+    const lbl = document.createElement('div'); lbl.className = 'wday-lbl'; lbl.textContent = d.d;
+    const dot = document.createElement('div');
+    dot.className = 'wday-dot' + (d.today ? ' today' : '');
+    if (!d.today) {
+      dot.textContent = d.e;
+      const alpha = 0.1 + (d.score / 10) * 0.5;
+      dot.style.background = `rgba(141,181,160,${alpha})`;
+      dot.style.borderColor = 'transparent';
+    } else {
+      dot.textContent = state.mood.emoji;
+      dot.style.borderColor = 'var(--sage)';
+    }
+    const score = document.createElement('div'); score.className = 'wday-score';
+    score.textContent = d.today ? state.mood.score : d.score;
+    col.appendChild(lbl); col.appendChild(dot); col.appendChild(score);
+    row.appendChild(col);
+  });
+}
+function buildMiniBars() {
+  const data = WEEK_DATA.slice(0,6).map(d=>d.score).concat([state.mood.score]);
+  const el = document.getElementById('mini-bars');
+  el.innerHTML = '';
+  const days = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+  const max = 10;
+  data.forEach((v,i) => {
+    const col = document.createElement('div'); col.className='mc-bar-col';
+    const bar = document.createElement('div');
+    bar.className = 'mc-bar';
+    bar.style.height = Math.max(3, Math.round((v/max)*55))+'px';
+    const isToday = i === data.length-1;
+    if (isToday) bar.style.background = 'linear-gradient(180deg, var(--sage), var(--teal))';
+    else bar.style.background = `rgba(141,181,160,${0.15 + v/10*0.4})`;
+    const lbl = document.createElement('div'); lbl.className='mc-bar-lbl'; lbl.textContent=days[i];
+    col.appendChild(bar); col.appendChild(lbl);
+    el.appendChild(col);
+  });
+}
+function buildLineChart() {
+  const data = MOOD_DATA;
+  const svg = document.getElementById('line-chart-svg');
+  const w = 320, h = 80, pad = 8;
+  const minV = 1, maxV = 10;
+  const pts = data.map((v,i) => {
+    const x = pad + (i / (data.length-1)) * (w - pad*2);
+    const y = h - pad - ((v-minV)/(maxV-minV))*(h-pad*2);
+    return {x,y};
+  });
+  const pathD = pts.map((p,i) => `${i===0?'M':'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const areaD = pathD + ` L${pts[pts.length-1].x},${h} L${pts[0].x},${h} Z`;
+  svg.innerHTML = `
+    <path class="lc-area" d="${areaD}"/>
+    <path class="lc-line" d="${pathD}"/>
+    ${pts.map((p,i)=>`<circle class="lc-dot${i===pts.length-1?' today-dot':''}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3"/>`).join('')}
+  `;
+  const labels = document.getElementById('lc-labels');
+  labels.innerHTML = '';
+  ['3 sem atrás','2 sem atrás','Semana passada','Esta semana'].forEach(l => {
+    const s = document.createElement('span'); s.className='lc-label'; s.textContent=l;
+    labels.appendChild(s);
+  });
+  const avg = (data.reduce((a,b)=>a+b,0)/data.length).toFixed(1);
+  document.getElementById('bc-avg-num').textContent = avg;
+}
+function setCiDate() {
+  const days = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+  document.getElementById('ci-date-label').textContent = `${days[now.getDay()]} · ${timeStr}`;
+}
+
+// ======================== NAV ========================
+function goTo(screen) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById(screen).classList.add('active');
+  const nb = document.getElementById('nb-'+screen);
+  if (nb) nb.classList.add('active');
+  if (screen==='chat') setTimeout(()=>{const m=document.getElementById('chat-msgs'); m.scrollTop=m.scrollHeight;},100);
+  if (screen==='checkin') { document.getElementById('ci-form').style.display='block'; document.getElementById('ci-success').classList.remove('show'); }
+  window.scrollTo(0,0);
+}
+
+// ======================== ONBOARDING MOOD SELECT ========================
+// (already handled above)
+
+// ======================== CHECK-IN ========================
+let ciMood = {emoji:'😐', label:'Neutro', score:5};
+function ciSelectMood(el) {
+  document.querySelectorAll('.mood-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  ciMood = {emoji: el.dataset.mood, label: el.dataset.label, score: parseInt(el.dataset.score)};
+}
+function toggleFc(el) { el.classList.toggle('sel'); }
+function updateSlider(name, val) { document.getElementById('sv-'+name).textContent = val; }
+function updateCharCount(el) {
+  const words = el.value.trim().split(/\s+/).filter(w=>w.length>0);
+  document.getElementById('ci-char-count').textContent = el.value.trim() ? words.length + ' palavra' + (words.length!==1?'s':'') : '0 palavras';
+}
+
+async function submitCheckin() {
+  state.mood = ciMood;
+  state.checkins++;
+  state.streak++;
+  localStorage.setItem('mb_v2', JSON.stringify(state));
+  updateMoodDisplay();
+  buildWeek();
+  buildMiniBars();
+  document.getElementById('nb-ci-dot').classList.remove('show');
+
+  const form = document.getElementById('ci-form');
+  const success = document.getElementById('ci-success');
+  form.style.display = 'none';
+  success.classList.add('show');
+  document.getElementById('ci-success-emoji').textContent = ciMood.emoji;
+
+  // Call real AI
+  const text = document.getElementById('ci-text').value.trim();
+  const factors = [...document.querySelectorAll('.fc.sel')].map(f=>f.textContent.trim()).join(', ');
+  const energy = document.getElementById('sl-energia').value;
+  const anxiety = document.getElementById('sl-ansiedade').value;
+  const sleep = document.getElementById('sl-sono').value;
+
+  const prompt = `Você é a Bridge, uma IA de bem-estar empática e perspicaz que acompanha o usuário ${state.name}.
+
+Dados do check-in de hoje:
+- Humor: ${ciMood.label} (${ciMood.score}/10) ${ciMood.emoji}
+- Energia: ${energy}/10
+- Ansiedade: ${anxiety}/10
+- Sono ontem: ${sleep}h
+- Fatores que influenciaram: ${factors || 'não informado'}
+- Texto livre: "${text || 'não informado'}"
+
+Histórico simulado: usuário tem padrão de ansiedade às segundas, sono impacta humor em 78%, exercício eleva humor por 2 dias, sequência atual de ${state.streak} dias de check-in.
+
+Escreva um insight personalizado em 2-3 frases curtas. Seja específico, empático e use os dados do check-in. Não use listas. Português do Brasil. Sem saudações ou despedidas.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{role:'user', content: prompt}]
+      })
+    });
+    const data = await res.json();
+    const text_resp = data.content?.[0]?.text || 'Obrigada pelo check-in! Continue assim.';
+    document.getElementById('ci-loading').style.display='none';
+    document.getElementById('ci-ai-insight').style.display='block';
+    typeText(document.getElementById('ci-ai-insight'), text_resp);
+  } catch(e) {
+    document.getElementById('ci-loading').style.display='none';
+    document.getElementById('ci-ai-insight').style.display='block';
+    document.getElementById('ci-ai-insight').textContent = 'Humor '+ciMood.score+'/10 com energia '+energy+'/10. Sono de '+sleep+'h '+  (sleep>=7?'é ótimo para você':'pode estar impactando seu dia')+'. Continue registrando para mais insights!';
+  }
+}
+
+// ======================== CHAT ========================
+let chatHistory = [];
+const BRIDGE_SYSTEM = `Você é a Bridge, uma assistente de bem-estar emocional empática, perspicaz e calorosa. Você acompanha o usuário há semanas e conhece seus padrões. 
+
+Contexto sobre o usuário:
+- Nome: {{NAME}}
+- Humor atual: {{MOOD}} ({{SCORE}}/10)
+- Sequência: {{STREAK}} dias de check-in
+- Padrões conhecidos: ansiedade às segundas, sono impacta muito o humor (correlação 0.78), exercício eleva humor por 2 dias, usa palavras de cansaço com frequência crescente
+
+Seja empática, específica e faça perguntas abertas quando relevante. Use os dados do usuário para personalizar suas respostas. Respostas em português do Brasil, concisas (2-4 frases), sem formatação markdown excessiva.`;
+
+async function sendMsg() {
+  const inp = document.getElementById('chat-inp');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  autoResize(inp);
+
+  addMsg('user', msg);
+  const typing = addTyping();
+
+  const system = BRIDGE_SYSTEM
+    .replace('{{NAME}}', state.name)
+    .replace('{{MOOD}}', state.mood.label)
+    .replace('{{SCORE}}', state.mood.score)
+    .replace('{{STREAK}}', state.streak);
+
+  chatHistory.push({role:'user', content: msg});
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: system,
+        messages: chatHistory.slice(-10)
+      })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || 'Entendo. Pode me contar mais?';
+    chatHistory.push({role:'assistant', content: reply});
+    typing.remove();
+    addMsg('ai', reply);
+  } catch(e) {
+    typing.remove();
+    const fallbacks = [
+      'Entendo como você está se sentindo. Baseado no seu histórico, períodos assim geralmente passam mais rápido quando você prioriza sono e movimento físico.',
+      'Obrigada por compartilhar isso. Notei que você menciona isso bastante. O que acha de conversarmos sobre estratégias concretas?',
+      'Isso ressoa com o que tenho visto nos seus dados. Quer explorar juntos o que pode estar causando esse padrão?'
+    ];
+    addMsg('ai', fallbacks[Math.floor(Math.random()*fallbacks.length)]);
+  }
+}
+
+function addMsg(role, text) {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  const now = new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  if (role==='ai') {
+    div.innerHTML = `<div class="msg-ai-row"><div class="msg-mini-avatar">🌿</div><div class="bubble">${text}</div></div><div class="msg-time">${now}</div>`;
+  } else {
+    div.innerHTML = `<div class="bubble">${text}</div><div class="msg-time">${now}</div>`;
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+function addTyping() {
+  const msgs = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg ai';
+  div.innerHTML = `<div class="msg-ai-row"><div class="msg-mini-avatar">🌿</div><div class="typing-bubble"><div class="td"></div><div class="td"></div><div class="td"></div></div></div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+function useSug(el) {
+  document.getElementById('chat-inp').value = el.textContent;
+  sendMsg();
+}
+function chatKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg();} }
+function autoResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,110)+'px'; }
+
+// ======================== UTILS ========================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function togThis(el) { el.classList.toggle('on'); }
+function clearData() {
+  if(confirm('Tem certeza? Todos os dados serão apagados.')) {
+    localStorage.removeItem('mb_v2');
+    location.reload();
+  }
+}
+function typeText(el, text) {
+  let i = 0;
+  el.textContent = '';
+  const interval = setInterval(()=>{
+    el.textContent += text[i];
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  }, 18);
+}
+
+// ======================== BOOT ========================
+(function() {
+  const saved = localStorage.getItem('mb_v2');
+  if (saved) {
+    try {
+      state = {...state, ...JSON.parse(saved)};
+      initApp();
+      document.getElementById('ob').classList.remove('active');
+      document.getElementById('home').classList.add('active');
+      document.getElementById('bnav').style.display = 'flex';
+    } catch(e) { /* boot normally */ }
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(el => {
+    el.addEventListener('click', e => { if(e.target===el) el.classList.remove('open'); });
+  });
+})();
+</script>
+</body>
+</html>
